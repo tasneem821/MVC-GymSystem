@@ -1,0 +1,28 @@
+﻿@addTagHelper *,Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    string Name = "Route Academy";
+    int age = 23;
+    List<int> Numbers = new List<int>() { 1, 2, 3, 4, 5 };
+
+}
+<!DOCTYPE html>
+<html>
+    <head><title>@Name</title></head>
+    <body>
+<h1>Welcome to Route</h1>
+<h2>@Name</h2>
+<p>age : @age</p>
+    @if (age >= 18)
+        {
+            <p>Your are adult</p>
+        }
+        else
+        {
+            <p>you still young</p>
+        }
+    <button>
+        <a asp-controller="Home" asp-action="Index">home</a>
+    </button>
+    </body>
+</html>
+
