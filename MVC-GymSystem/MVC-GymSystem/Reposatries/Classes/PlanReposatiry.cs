@@ -7,16 +7,20 @@ namespace MVC_GymSystem.Reposatries.Classes
 {
     public class PlanReposatiry : IPlanReposatiry
     {
-        private AppDBContext gymDbContext = new();
+        private readonly AppDBContext _dBContext;
 
+        public PlanReposatiry(AppDBContext dBContext)
+        {
+            this._dBContext = dBContext;
+        }
         public async Task<IEnumerable<Plans>> GetAllAsync(CancellationToken ct = default)
         {
-            return await gymDbContext.Plans.AsNoTracking().ToListAsync();
+            return await _dBContext.Plans.AsNoTracking().ToListAsync();
         }
 
         public async Task<Plans?> GetPlanByIdAsync(int id, CancellationToken ct = default)
         {
-            return await gymDbContext.Plans.FindAsync([id], cancellationToken: ct);
+            return await _dBContext.Plans.FindAsync([id], cancellationToken: ct);
         }
     }
 }

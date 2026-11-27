@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using MVC_GymSystem.Contexts;
+using MVC_GymSystem.Reposatries.Classes;
+using MVC_GymSystem.Reposatries.Interfaces;
+
 namespace MVC_GymSystem
 {
     public class Program
@@ -8,6 +13,15 @@ namespace MVC_GymSystem
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            #region Services:
+            builder.Services.AddDbContext<AppDBContext>(options =>
+            {
+                //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+            builder.Services.AddScoped<IPlanReposatiry, PlanReposatiry>();
+            #endregion
 
             var app = builder.Build();
 

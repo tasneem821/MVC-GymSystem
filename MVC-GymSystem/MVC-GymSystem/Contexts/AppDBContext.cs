@@ -5,10 +5,17 @@ namespace MVC_GymSystem.Contexts
 {
     public class AppDBContext:DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public AppDBContext(DbContextOptions<AppDBContext> options):base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;DataBase=GymDatabase;Trusted_Connection=true;TrustServerCertificate=true");  
-                }
+
+        }
+        {
+            
+        }
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=.;DataBase=GymDatabase;Trusted_Connection=true;TrustServerCertificate=true");  
+        //        }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
