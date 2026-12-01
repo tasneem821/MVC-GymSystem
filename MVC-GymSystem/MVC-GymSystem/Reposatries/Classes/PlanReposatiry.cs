@@ -22,5 +22,18 @@ namespace MVC_GymSystem.Reposatries.Classes
         {
             return await _dBContext.Plans.FindAsync([id], cancellationToken: ct);
         }
+
+        public async Task<int> UpdatedAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _dBContext.SaveChangesAsync(ct);
+            }
+            catch(DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
     }
 }

@@ -6,5 +6,6 @@ namespace MVC_GymSystem.Reposatries.Interfaces
     {
         Task<IEnumerable<Plans>> GetAllAsync(CancellationToken ct =  default);
         Task<Plans?> GetPlanByIdAsync(int id, CancellationToken ct = default);
+        Task<int> UpdatedAsync(CancellationToken ct = default);
     }
 }

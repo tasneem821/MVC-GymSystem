@@ -67,6 +67,41 @@ namespace MVC_GymSystem.Controllers
         
         }
         #endregion
+        #region Post
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit([FromRoute] int id,UpdateViewModel updateView,CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(updateView);
+            var plan = await _planReposatiry.GetPlanByIdAsync(id, ct);
+            if (plan is null || !plan.IsActive)
+            {
+                TempData["ErrorMessage"] = "This Plan Can not be Edited";
+                return RedirectToAction(nameof(Index));
+            }
+            var HasMemberShipAsync = await memberShipReposatiry.AnyAsync(m => m.Id == id && m.EndDate > DateTime.Now, ct);
+            if (HasMemberShipAsync)
+            {
+                TempData["ErrorMessage"] = "This Plan Can not be Edited";
+                return RedirectToAction(nameof(Index));
+            }
+            plan.Description = updateView.Description;
+            plan.Price = updateView.Price;
+            plan.DurationDays = updateView.DurationDays;
+            plan.UpdatedAt = DateTime.Now;
+            var result = await _planReposatiry.UpdatedAsync(ct) > 0;
+            if (result)
+            {
+                TempData["SucessMessage"] = "Plan Updated Sucessfully";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, "Plan Failed to Updated");
+                return View(updateView);
+            }
+        }
+        #endregion
         #endregion
     }
 }
