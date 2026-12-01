@@ -21,6 +21,8 @@ namespace MVC_GymSystem
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             builder.Services.AddScoped<IPlanReposatiry, PlanReposatiry>();
+            builder.Services.AddScoped<IMemberShipReposatiry, MemberShip_Repositairy>();
+
             #endregion
 
             var app = builder.Build();
