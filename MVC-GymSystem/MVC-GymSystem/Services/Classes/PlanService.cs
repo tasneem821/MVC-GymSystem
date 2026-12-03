@@ -1,4 +1,5 @@
-﻿using MVC_GymSystem.Reposatries.Classes;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using MVC_GymSystem.Reposatries.Classes;
 using MVC_GymSystem.Reposatries.Interfaces;
 using MVC_GymSystem.Services.Interfaces;
 using MVC_GymSystem.ViewModels;
@@ -45,6 +46,16 @@ namespace MVC_GymSystem.Services.Classes
                 PlanName = plan.Name
             };
             
+        }
+
+        public async Task<bool> ToggleActivationAsync(int planId, CancellationToken ct = default)
+        {
+            var plan = await _planReposatiry.GetPlanByIdAsync(planId, ct);
+            if(plan is null ||(plan.IsActive && await HasCurrentMembershipAsync(planId,ct))) return false;
+            plan.IsActive = !plan.IsActive;
+            plan.UpdatedAt = DateTime.Now;
+            return await _planReposatiry.UpdatedAsync(ct) > 0;
+
         }
 
         public  async Task<bool> UpdatePlanAsync(int id, UpdateViewModel updateView, CancellationToken ct = default)

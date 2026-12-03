@@ -73,5 +73,19 @@ namespace MVC_GymSystem.Controllers
         }
         #endregion
         #endregion
+
+        public async Task<IActionResult>ToggleStatus(int id,CancellationToken ct)
+        {
+            var result = await _planService.ToggleActivationAsync(id, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Plan Status Changed Successfully";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to change plan status";
+            }
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
