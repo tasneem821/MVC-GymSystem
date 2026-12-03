@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MVC_GymSystem.Contexts;
 using MVC_GymSystem.Reposatries.Classes;
 using MVC_GymSystem.Reposatries.Interfaces;
+using MVC_GymSystem.Services.Classes;
+using MVC_GymSystem.Services.Interfaces;
 
 namespace MVC_GymSystem
 {
@@ -22,6 +24,8 @@ namespace MVC_GymSystem
             });
             builder.Services.AddScoped<IPlanReposatiry, PlanReposatiry>();
             builder.Services.AddScoped<IMemberShipReposatiry, MemberShip_Repositairy>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+
 
             #endregion
 
