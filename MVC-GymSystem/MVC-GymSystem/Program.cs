@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using MVC_GymSystem.Contexts;
+using MVC_GymSystem.Profiles;
 using MVC_GymSystem.Reposatries.Classes;
 using MVC_GymSystem.Reposatries.Interfaces;
 using MVC_GymSystem.Services.Classes;
@@ -27,7 +28,10 @@ namespace MVC_GymSystem
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberReposatiry, MemberReposatiry>();
             builder.Services.AddScoped<IMemberService, MemberServices>();
-
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
+            });
 
             #endregion
 

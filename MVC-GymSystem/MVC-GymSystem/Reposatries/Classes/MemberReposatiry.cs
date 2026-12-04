@@ -15,7 +15,7 @@ namespace MVC_GymSystem.Reposatries.Classes
         }
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
         {
-           return await -_dBContext.Members.AsNoTracking().ToListAsync(cancellationToken:ct);
+           return await _dBContext.Members.AsNoTracking().ToListAsync(cancellationToken:ct);
         }
     }
 }
