@@ -25,6 +25,8 @@ namespace MVC_GymSystem
             builder.Services.AddScoped<IPlanReposatiry, PlanReposatiry>();
             builder.Services.AddScoped<IMemberShipReposatiry, MemberShip_Repositairy>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberReposatiry, MemberReposatiry>();
+            builder.Services.AddScoped<IMemberService, MemberServices>();
 
 
             #endregion

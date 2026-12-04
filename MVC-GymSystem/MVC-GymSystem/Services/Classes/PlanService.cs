@@ -2,7 +2,7 @@
 using MVC_GymSystem.Reposatries.Classes;
 using MVC_GymSystem.Reposatries.Interfaces;
 using MVC_GymSystem.Services.Interfaces;
-using MVC_GymSystem.ViewModels;
+using MVC_GymSystem.ViewModels.Plans;
 
 namespace MVC_GymSystem.Services.Classes
 {

@@ -1,4 +1,4 @@
-﻿namespace MVC_GymSystem.ViewModels
+﻿namespace MVC_GymSystem.ViewModels.Plans
 {
     public class PlanViewModel
     {
