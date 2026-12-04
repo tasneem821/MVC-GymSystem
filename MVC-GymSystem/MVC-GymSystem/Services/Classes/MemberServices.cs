@@ -17,6 +17,18 @@ namespace MVC_GymSystem.Services.Classes
             _memberReposatiry = memberReposatiry;
             this.mapper = mapper;
         }
+
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            var IsOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-16));
+            if (!IsOldEnough) return false;
+            if(await _memberReposatiry.AnyAsync(m=>m.Email == model.Email,ct)) return false;
+            if(await _memberReposatiry.AnyAsync(m=>m.Phone == model.Phone,ct)) return false;
+            var member = mapper.Map<Member>(model);
+            var result = await _memberReposatiry.AddAsync(member, ct);
+            return result>0;
+        }
+
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct)
         {
             var members = await _memberReposatiry.GetAllMembersAsync(ct);

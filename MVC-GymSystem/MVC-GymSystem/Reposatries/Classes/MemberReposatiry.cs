@@ -2,6 +2,7 @@
 using MVC_GymSystem.Contexts;
 using MVC_GymSystem.Entities;
 using MVC_GymSystem.Reposatries.Interfaces;
+using System.Linq.Expressions;
 
 namespace MVC_GymSystem.Reposatries.Classes
 {
@@ -13,6 +14,16 @@ namespace MVC_GymSystem.Reposatries.Classes
         {
             _dBContext = dBContext;
         }
+
+        public async Task<int> AddAsync(Member entity, CancellationToken ct = default)
+        {
+            _dBContext.Members.Add(entity);
+            return await SaveAsync(ct);
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<Member,bool>> predicate, CancellationToken ct = default)
+=> await _dBContext.Members.AsNoTracking().AnyAsync(predicate,ct);
+
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
         {
            return await _dBContext.Members.AsNoTracking().ToListAsync(cancellationToken:ct);
@@ -26,5 +37,15 @@ namespace MVC_GymSystem.Reposatries.Classes
             .Take(1))
             .ThenInclude(mp => mp.Plan)
             .FirstOrDefaultAsync(m => m.Id == id, ct);
+
+
+        #region Helper Methods:
+        private async Task<int> SaveAsync(CancellationToken ct)
+        {
+
+                return await _dBContext.SaveChangesAsync(ct);
+
+        }
+        #endregion
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MVC_GymSystem.Services.Interfaces;
+using MVC_GymSystem.ViewModels.Members;
 
 namespace MVC_GymSystem.Controllers
 {
@@ -27,5 +28,23 @@ namespace MVC_GymSystem.Controllers
             }
             return View(members);
         }
+
+        [HttpGet]
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel model,CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+            var result = await _memberService.CreateMemberAsync(model, ct);
+            if(!result)
+            {
+                ModelState.AddModelError(string.Empty, "A member with this Email or phone exists or is not old enough");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member Created Successfully";
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

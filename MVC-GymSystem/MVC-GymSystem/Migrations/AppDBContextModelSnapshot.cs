@@ -57,10 +57,6 @@ namespace MVC_GymSystem.Migrations
                         .HasMaxLength(11)
                         .HasColumnType("varchar");
 
-                    b.Property<string>("Photo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -88,9 +84,9 @@ namespace MVC_GymSystem.Migrations
 
                     b.ToTable("Members", t =>
                         {
-                            t.HasCheckConstraint("GymUser_EmailConstraint", "Email LIKE '-%@_%._%'");
+                            t.HasCheckConstraint("GymUser_EmailConstraint", "Email LIKE '_%@_%._%'");
 
-                            t.HasCheckConstraint("GymUser_PhoneConstraint", "LEN(Phone)=11 AND (Phone LIKE '012%' OR Phone LIKE '011%' OR Phone LIKE '010%')");
+                            t.HasCheckConstraint("GymUser_PhoneConstraint", "LEN(Phone)=11 AND (Phone LIKE '012%' OR Phone LIKE '011%' OR Phone LIKE '010%'  OR Phone LIKE '015%')");
                         });
                 });
 
@@ -282,10 +278,10 @@ namespace MVC_GymSystem.Migrations
 
                     b.ToTable("Trainers", t =>
                         {
-                            t.HasCheckConstraint("GymUser_EmailConstraint", "Email LIKE '-%@_%._%'")
+                            t.HasCheckConstraint("GymUser_EmailConstraint", "Email LIKE '_%@_%._%'")
                                 .HasName("GymUser_EmailConstraint1");
 
-                            t.HasCheckConstraint("GymUser_PhoneConstraint", "LEN(Phone)=11 AND (Phone LIKE '012%' OR Phone LIKE '011%' OR Phone LIKE '010%')")
+                            t.HasCheckConstraint("GymUser_PhoneConstraint", "LEN(Phone)=11 AND (Phone LIKE '012%' OR Phone LIKE '011%' OR Phone LIKE '010%'  OR Phone LIKE '015%')")
                                 .HasName("GymUser_PhoneConstraint1");
                         });
                 });

@@ -22,8 +22,16 @@ namespace MVC_GymSystem.Profiles
                     .ForMember(d => d.MemberShipEndDate, opt => opt.MapFrom(s => s.MemberSubscription.Any()
                     ? s.MemberSubscription.First().EndDate.ToShortDateString() : null))
                     .ForMember(d => d.MemberShipStatus, opt => opt.Ignore());
-        
-        
+
+            // from create member view model to Member
+            CreateMap<CreateMemberViewModel, Member>()
+                    .ForMember(d => d.Address, opt => opt.MapFrom(s => new Address
+                    {
+                        BuildingNo = s.BuildingNumber,
+                        City = s.City,
+                        Street = s.Street,
+                    }
+                        ));
         }
     }
 }
