@@ -17,5 +17,14 @@ namespace MVC_GymSystem.Reposatries.Classes
         {
            return await _dBContext.Members.AsNoTracking().ToListAsync(cancellationToken:ct);
         }
+
+        public async Task<Member?> GetMemberWithCurrentOrUpComingMemberShip(int id, DateTime now, CancellationToken ct = default)
+            => await _dBContext.Members.AsNoTracking()
+            .Include(m => m.MemberSubscription
+            .Where(mp => mp.EndDate > now)
+            .OrderBy(mp => mp.StartDate)
+            .Take(1))
+            .ThenInclude(mp => mp.Plan)
+            .FirstOrDefaultAsync(m => m.Id == id, ct);
     }
 }

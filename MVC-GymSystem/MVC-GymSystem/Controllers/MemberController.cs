@@ -16,5 +16,16 @@ namespace MVC_GymSystem.Controllers
             var members = await _memberService.GetAllMembersAsync(ct);
             return View(members);
         }
+
+        public async Task<IActionResult> Details(int id,CancellationToken ct)
+        {
+            var members = await _memberService.GetMemberDetailsAsync(id, ct);
+            if(members is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(members);
+        }
     }
 }

@@ -23,5 +23,19 @@ namespace MVC_GymSystem.Services.Classes
             //Mapping
             return mapper.Map<IEnumerable<Member>,IEnumerable<MemberViewModel>>(members);
         }
+
+        public async Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int memberId, CancellationToken ct = default)
+        {
+            var now = DateTime.UtcNow;
+            var memberDetails = await _memberReposatiry.GetMemberWithCurrentOrUpComingMemberShip(memberId, now,ct);
+            if (memberDetails is null) return null;
+            var viewModel =  mapper.Map<Member,MemberDetailsViewModel>(memberDetails);
+            var memberShip = memberDetails.MemberSubscription.FirstOrDefault();
+            if(memberShip is not null)
+            {
+                viewModel.MemberShipStatus = memberShip.StartDate <= now ? "Active" : "UpComing";
+            }
+            return viewModel;
+        }
     }
 }

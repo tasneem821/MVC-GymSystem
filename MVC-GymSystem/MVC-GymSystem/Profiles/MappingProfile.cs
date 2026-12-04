@@ -13,6 +13,17 @@ namespace MVC_GymSystem.Profiles
         {
             // From Member to Model View
             CreateMap<Member, MemberViewModel>().ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()));
+            // from Member to Member Details View
+            CreateMap<Member, MemberDetailsViewModel>()
+                    .ForMember(d => d.Address, opt => opt.MapFrom(s => $"{s.Address.BuildingNo} - {s.Address.Street} - {s.Address.City}"))
+                    .ForMember(d => d.PlanName, opt => opt.MapFrom(s => s.MemberSubscription.Select(m => m.Plan.Name)))
+                    .ForMember(d => d.MemberShipStartDate, opt => opt.MapFrom(s => s.MemberSubscription.Any()
+                    ? s.MemberSubscription.First().StartDate.ToShortDateString() : null))
+                    .ForMember(d => d.MemberShipEndDate, opt => opt.MapFrom(s => s.MemberSubscription.Any()
+                    ? s.MemberSubscription.First().EndDate.ToShortDateString() : null))
+                    .ForMember(d => d.MemberShipStatus, opt => opt.Ignore());
+        
+        
         }
     }
 }
