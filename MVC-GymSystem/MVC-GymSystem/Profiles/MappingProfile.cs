@@ -32,6 +32,23 @@ namespace MVC_GymSystem.Profiles
                         Street = s.Street,
                     }
                         ));
+
+
+            CreateMap<Member, UpdateMemberViewModel>()
+                .ForMember(d => d.BuildingNumber, o => o.MapFrom(s => s.Address.BuildingNo))
+                .ForMember(d => d.Street, o => o.MapFrom(s => s.Address.Street))
+                .ForMember(d => d.City, o => o.MapFrom(s => s.Address.City));
+
+
+            CreateMap<UpdateMemberViewModel, Member>()
+                .ForMember(d => d.Name, o => o.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.BuildingNo = src.BuildingNumber;
+                    dest.Address.Street = src.Street;
+                    dest.Address.City = src.City;
+                    dest.UpdatedAt = DateTime.Now;
+                });
         }
     }
 }
