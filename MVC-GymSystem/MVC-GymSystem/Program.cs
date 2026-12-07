@@ -28,6 +28,8 @@ namespace MVC_GymSystem
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberReposatiry, MemberReposatiry>();
             builder.Services.AddScoped<IMemberService, MemberServices>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+
             builder.Services.AddScoped(typeof(IGenericReposatiry<>), typeof(GenericReposatiry<>));
             builder.Services.AddAutoMapper(config =>
             {

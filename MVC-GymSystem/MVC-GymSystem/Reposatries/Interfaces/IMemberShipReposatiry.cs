@@ -3,8 +3,9 @@ using System.Linq.Expressions;
 
 namespace MVC_GymSystem.Reposatries.Interfaces
 {
-    public interface IMemberShipReposatiry:IGenericReposatiry<Member>
+    public interface IMemberShipReposatiry:IGenericReposatiry<Membership>
     {
-        Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct = default);
+        Task<List<Membership>> GetAllMembershipWithMembersAndPlansAsync(Expression<Func<Membership, bool>>? predicate = null, CancellationToken ct = default);
+        Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct = default);
     }
 }

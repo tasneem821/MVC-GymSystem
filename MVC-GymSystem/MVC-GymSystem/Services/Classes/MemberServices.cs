@@ -14,7 +14,7 @@ namespace MVC_GymSystem.Services.Classes
         private readonly IMapper mapper;
         private readonly IMemberShipReposatiry _memberShipReposatiry;
 
-        public MemberServices(IMemberReposatiry memberReposatiry , IMapper mapper,IMemberShipReposatiry memberShipReposatiry)
+        public MemberServices(IMemberReposatiry memberReposatiry , IMapper mapper, IMemberShipReposatiry memberShipReposatiry)
         {
             _memberReposatiry = memberReposatiry;
             this.mapper = mapper;
@@ -34,7 +34,7 @@ namespace MVC_GymSystem.Services.Classes
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct)
         {
-            var members = await _memberReposatiry.GetAllMembersAsync(ct);
+            var members = await _memberReposatiry.GetAllAsync(ct);
             //Mapping
             return mapper.Map<IEnumerable<Member>,IEnumerable<MemberViewModel>>(members);
         }

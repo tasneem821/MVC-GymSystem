@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using MVC_GymSystem.ViewModels.Members;
 using MVC_GymSystem.Entities;
+using MVC_GymSystem.ViewModels.MemberShip;
 namespace MVC_GymSystem.Profiles
 {
     public class MappingProfile:Profile
@@ -8,6 +9,7 @@ namespace MVC_GymSystem.Profiles
         public MappingProfile()
         {
             MapMember();
+            MapMemberShip();
         }
         private void MapMember()
         {
@@ -49,6 +51,14 @@ namespace MVC_GymSystem.Profiles
                     dest.Address.City = src.City;
                     dest.UpdatedAt = DateTime.Now;
                 });
+        }
+
+        private void MapMemberShip()
+        {
+            CreateMap<Membership, MemberShipViewModel>()
+                .ForMember(d => d.MemberName, o => o.MapFrom(s => s.Member.Name))
+                .ForMember(d => d.PlanName, o => o.MapFrom(s => s.Plan.Name));
+
         }
     }
 }

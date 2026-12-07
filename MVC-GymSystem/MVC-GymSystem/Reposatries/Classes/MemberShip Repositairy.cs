@@ -6,17 +6,30 @@ using System.Linq.Expressions;
 
 namespace MVC_GymSystem.Reposatries.Classes
 {
-    public class MemberShip_Repositairy : IMemberShipReposatiry
+    public class MemberShip_Repositairy : GenericReposatiry<Membership>,IMemberShipReposatiry
     {
-        private readonly AppDBContext dBContext;
+        private readonly AppDBContext _dBContext;
 
-        public MemberShip_Repositairy(AppDBContext dBContext)
+        public MemberShip_Repositairy(AppDBContext dBContext):base(dBContext)
         {
-            this.dBContext = dBContext;
+            _dBContext = dBContext;
         }
-        public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct = default)
+
+        public async Task<List<Membership>> GetAllMembershipWithMembersAndPlansAsync(Expression<Func<Membership, bool>>? predicate = null, CancellationToken ct = default)
         {
-            return await dBContext.Memberships.AnyAsync(predicate, ct);
+            IQueryable<Membership> query = _dBContext.Memberships.AsNoTracking()
+                .Include(m => m.Plan)
+                .Include(m => m.Member);
+            if(predicate is not null)  query = query.Where(predicate);
+            return await query.OrderBy(m => m.StartDate).ToListAsync(ct);
+
         }
+
+        public async Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct = default)
+        {
+            return await _dBContext.Memberships
+                            .Where(m => m.MemberId == memberId && m.EndDate > now)
+                            .MaxAsync(m => (DateTime?)m.EndDate, ct);
+                }
     }
 }
