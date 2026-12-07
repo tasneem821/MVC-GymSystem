@@ -7,7 +7,9 @@ namespace MVC_GymSystem.Services.Interfaces
     public interface IMemberShipService
     {
         Task<IEnumerable<MemberShipViewModel>> GetAllMembershipsAsync(CancellationToken ct = default);
+        Task<IEnumerable<PlanSelectListViewModel>> GetPlanSelectListViewsAsync(CancellationToken ct = default);
 
-    
+        Task<IEnumerable<MemberSelectListViewModel>> GetMemberSelectListViewsAsync(CancellationToken ct = default);
+Task<bool> CreateMembershipAsync(CreateMemberShipViewModel model,CancellationToken ct = default);
     }
 }

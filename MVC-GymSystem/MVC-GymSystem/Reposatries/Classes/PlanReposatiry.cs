@@ -2,6 +2,7 @@
 using MVC_GymSystem.Contexts;
 using MVC_GymSystem.Entities;
 using MVC_GymSystem.Reposatries.Interfaces;
+using System.Linq.Expressions;
 
 namespace MVC_GymSystem.Reposatries.Classes
 {
@@ -13,7 +14,7 @@ namespace MVC_GymSystem.Reposatries.Classes
         {
             this._dBContext = dBContext;
         }
-        public async Task<IEnumerable<Plans>> GetAllAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Plans>> GetAllAsync(Expression<Func<Plans, bool>>? predicate = null,CancellationToken ct = default)
         {
             return await _dBContext.Plans.AsNoTracking().ToListAsync();
         }

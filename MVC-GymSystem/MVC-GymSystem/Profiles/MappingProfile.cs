@@ -59,6 +59,10 @@ namespace MVC_GymSystem.Profiles
                 .ForMember(d => d.MemberName, o => o.MapFrom(s => s.Member.Name))
                 .ForMember(d => d.PlanName, o => o.MapFrom(s => s.Plan.Name));
 
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plans, PlanSelectListViewModel>();
         }
+
+
     }
 }
