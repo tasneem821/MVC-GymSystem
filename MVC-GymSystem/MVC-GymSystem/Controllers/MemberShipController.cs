@@ -46,6 +46,24 @@ namespace MVC_GymSystem.Controllers
         }
         #endregion
 
+        #region Delete
+        [HttpPost]
+        public async Task<IActionResult> Cancel(int memberId,CancellationToken ct)
+        {
+            var result = await memberShipService.CancelMemberShipAsync(memberId, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Membership is Cancelled";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Membership can not be cancelled";
+
+            }
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
+
         #region Helper
         private async Task populateDropDownAsync(CancellationToken ct)
         {

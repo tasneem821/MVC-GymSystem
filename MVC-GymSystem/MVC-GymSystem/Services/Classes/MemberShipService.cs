@@ -22,6 +22,26 @@ namespace MVC_GymSystem.Services.Classes
             this.memberReposatiry = memberReposatiry;
         }
 
+        public async Task<bool> CancelMemberShipAsync(int membershipId, CancellationToken ct = default)
+        {
+            var now = DateTime.Now;
+            var membership = await _membershipReposatiry.FirstOrDefaultAsync(m=>m.MemberId == membershipId&&m.EndDate>now,tracking:true,ct);
+            if (membership is null) return false;
+            int affected;
+            if (membership.StartDate > now)
+            {
+                affected = await _membershipReposatiry.DeleteAsync(membership,ct);
+            }
+            else
+            {
+                membership.EndDate = now;
+                membership.StartDate = now;
+                affected =await  _membershipReposatiry.UpdateAsync(ct);
+            }
+
+            return affected > 0;
+        }
+
         public async Task<bool> CreateMembershipAsync(CreateMemberShipViewModel model, CancellationToken ct = default)
         {
             if (!await memberReposatiry.AnyAsync(m => m.Id == model.MemberId, ct)) return false;

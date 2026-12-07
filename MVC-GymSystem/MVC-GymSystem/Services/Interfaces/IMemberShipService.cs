@@ -11,5 +11,7 @@ namespace MVC_GymSystem.Services.Interfaces
 
         Task<IEnumerable<MemberSelectListViewModel>> GetMemberSelectListViewsAsync(CancellationToken ct = default);
 Task<bool> CreateMembershipAsync(CreateMemberShipViewModel model,CancellationToken ct = default);
+        Task<bool> CancelMemberShipAsync(int membershipId , CancellationToken ct = default);
+
     }
 }
