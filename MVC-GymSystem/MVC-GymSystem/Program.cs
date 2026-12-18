@@ -31,6 +31,8 @@ namespace MVC_GymSystem
             builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddScoped<ITrainerReposatiry, TrainerReposatiry>();
             builder.Services.AddScoped<ITrainerServices, TrainerServices>();
+            builder.Services.AddScoped<ISessionReposatiry, SessionReposatiry>();
+            builder.Services.AddScoped<ISessionService, SessionServices>();
             builder.Services.AddScoped(typeof(IGenericReposatiry<>), typeof(GenericReposatiry<>));
             builder.Services.AddAutoMapper(config =>
             {

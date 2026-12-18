@@ -2,6 +2,7 @@
 using MVC_GymSystem.Entities;
 using MVC_GymSystem.ViewModels.Members;
 using MVC_GymSystem.ViewModels.MemberShip;
+using MVC_GymSystem.ViewModels.Sessions;
 using MVC_GymSystem.ViewModels.Trainers;
 namespace MVC_GymSystem.Profiles
 {
@@ -12,6 +13,7 @@ namespace MVC_GymSystem.Profiles
             MapMember();
             MapMemberShip();
             MapTrainer();
+            MapSession();
         }
         private void MapMember()
         {
@@ -114,7 +116,29 @@ namespace MVC_GymSystem.Profiles
                     dest.UpdatedAt = DateTime.Now;
                 });
         }
+        private void MapSession()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(d => d.TrainerName, o => o.MapFrom(s => s.Trainer.Name));
 
+            CreateMap<CreateSessionViewModel, Session>()
+                .ForMember(d => d.CreatedAt, o => o.MapFrom(_ => DateTime.Now))
+                .ForMember(d => d.UpdatedAt, o => o.MapFrom(_ => DateTime.Now))
+                .ForMember(d => d.Trainer, o => o.Ignore());
+
+            CreateMap<Session, UpdateSessionViewModel>();
+
+            CreateMap<UpdateSessionViewModel, Session>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.CreatedAt, o => o.Ignore())
+                .ForMember(d => d.Trainer, o => o.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    dest.UpdatedAt = DateTime.Now;
+                });
+
+            CreateMap<Trainer, TrainerSelectListViewModel>();
+        }
 
     }
 }
