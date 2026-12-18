@@ -17,5 +17,7 @@ namespace MVC_GymSystem.Reposatries.Interfaces
         Task<int> DeleteAsync(TEntity entity,CancellationToken ct = default);
         Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default);
 
+        Task<int> CountAsync(Expression<Func<TEntity,bool>>? expression = default,CancellationToken ct = default);
+
     }
 }
