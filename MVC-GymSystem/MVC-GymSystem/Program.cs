@@ -1,5 +1,8 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using MVC_GymSystem.Contexts;
+using MVC_GymSystem.Entities.Identity;
 using MVC_GymSystem.Profiles;
 using MVC_GymSystem.Reposatries.Classes;
 using MVC_GymSystem.Reposatries.Interfaces;
@@ -43,6 +46,15 @@ namespace MVC_GymSystem
 
             #endregion
 
+
+            #region Identity:
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(Options =>
+            {
+                Options.User.RequireUniqueEmail = true;
+            })
+                .AddEntityFrameworkStores<AppDBContext>()
+                .AddDefaultTokenProviders();
+            #endregion
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
