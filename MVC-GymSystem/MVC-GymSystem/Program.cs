@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MVC_GymSystem.Contexts;
 using MVC_GymSystem.Entities.Identity;
+using MVC_GymSystem.MailHelpers;
 using MVC_GymSystem.Profiles;
 using MVC_GymSystem.Reposatries.Classes;
 using MVC_GymSystem.Reposatries.Interfaces;
@@ -21,6 +22,7 @@ namespace MVC_GymSystem
             builder.Services.AddControllersWithViews();
 
             #region Services:
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
             builder.Services.AddDbContext<AppDBContext>(options =>
             {
                 //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
@@ -37,7 +39,7 @@ namespace MVC_GymSystem
             builder.Services.AddScoped<ISessionReposatiry, SessionReposatiry>();
             builder.Services.AddScoped<ISessionService, SessionServices>();
             builder.Services.AddScoped<IAnalyticsServices, AnalyticsServices>();
-
+            builder.Services.AddScoped<IMailServices,MailServices>();
             builder.Services.AddScoped(typeof(IGenericReposatiry<>), typeof(GenericReposatiry<>));
             builder.Services.AddAutoMapper(config =>
             {

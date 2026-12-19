@@ -1,6 +1,6 @@
 ﻿using System.Net;
 
-namespace MVC_GymSystem
+namespace MVC_GymSystem.MailHelpers
 {
     public static class EmailTemplate
     {
