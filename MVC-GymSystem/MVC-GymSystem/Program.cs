@@ -51,6 +51,10 @@ namespace MVC_GymSystem
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(Options =>
             {
                 Options.User.RequireUniqueEmail = true;
+                Options.Password.RequiredLength = 6;
+                Options.Lockout.MaxFailedAccessAttempts = 5;
+                Options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+
             })
                 .AddEntityFrameworkStores<AppDBContext>()
                 .AddDefaultTokenProviders();
@@ -74,7 +78,7 @@ namespace MVC_GymSystem
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Account}/{action=Login}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
